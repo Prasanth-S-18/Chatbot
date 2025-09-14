@@ -1,0 +1,79 @@
+/* General styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e0f7fa;  
+    margin: 20px;
+    color: #333;
+}
+
+/* Header */
+h1 {
+    text-align: center;
+    
+    color: #00796b;             
+    padding: 10px;
+    border-radius: 8px;
+}
+
+/* Form styling */
+form {
+    max-width: 500px;
+    margin: 0 auto 20px auto;
+    padding: 15px;
+    background-color: #fff3e0;  
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+input[type="text"], input[type="file"] {
+    width: 80%;
+    padding: 10px;
+    margin-right: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    background-color: #4db6ac;   
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #26a69a;   
+}
+
+/* Chat area styling */
+#chatArea {
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 15px;
+    background-color: #f0f4c3;   
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+#chatArea h2 {
+    margin-top: 0;
+    color: #33691e;             
+}
+
+#chatArea p {
+    margin: 5px 0;
+    padding: 8px;
+    border-radius: 4px;
+}
+
+
+#chatArea .user {
+    background-color: #b2ebf2;  
+    text-align: right;
+}
+
+#chatArea .bot {
+    background-color: #fff9c4;  
+    text-align: left;
+}

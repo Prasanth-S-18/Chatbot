@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File-Based Chatbot</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <h1>PRASANTH CHATBOT</h1>
+
+    <!-- Step 1: File Upload -->
+    
+
+
+    <label for="fileUpload">Upload your PDF or TXT file:</label><br><br>
+    <input type="file" id="fileUpload" name="file" accept=".pdf,.txt" required>
+    <button type="button" onclick="uploadFile()">Upload</button>
+    <p id="uploadStatus"></p>
+
+
+    <hr>
+
+    
+
+    <!--send question-->
+    <input type="text" id="questionInput" placeholder="Type your question here" required>
+    <button type="button" onclick="askQuestion()">Send</button>
+
+
+    <!-- Chat area -->
+    <div id="chatArea">
+    <h2>Chat</h2>
+    <p id="answerDiv">No messages yet.</p>
+    </div>
+
+
+
+
+
+
+
+ <script>
+    async function uploadFile() {
+      const fileInput = document.getElementById("fileUpload");
+      const file = fileInput.files[0];
+      if (!file) {
+        alert("Please select a file first!");
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append("file", file);
+
+      const response = await fetch("/upload", {
+        method: "POST",
+        body: formData
+      });
+
+      const data = await response.json();
+      document.getElementById("uploadStatus").innerText = data.message || "Upload complete!";
+    }
+
+    async function askQuestion() {
+      const question = document.getElementById("questionInput").value.trim();
+      if (!question) {
+        alert("Please enter a question.");
+        return;
+      }
+
+      const response = await fetch("/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: question })
+      });
+
+      const data = await response.json();
+
+      // Update chat area
+      const chatArea = document.getElementById("chatArea");
+      const newMessage = document.createElement("p");
+      
+      newMessage.innerHTML = "<b>You:</b> " + question + "<br><b>Bot:</b><br>" + marked.parse(data.answer || data.error);
+
+      chatArea.appendChild(newMessage);
+
+      // Remove placeholder message
+      const placeholder = document.getElementById("answerDiv");
+      if (placeholder) placeholder.remove();
+
+      // Clear input field
+      document.getElementById("questionInput").value = "";
+
+      // Auto-scroll
+      chatArea.scrollTop = chatArea.scrollHeight;
+    }
+  </script>
+
+
+</body>
+</html>

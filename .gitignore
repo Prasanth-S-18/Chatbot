@@ -1,0 +1,4 @@
+chatbot1
+.env
+test_pinecone.py
+check_db.py
